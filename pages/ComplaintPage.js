@@ -13,7 +13,7 @@ export class ComplaintPage extends BasePage {
     this.fileInput = page.getByLabel('Input area for uploading a single invoice');
     this.submitButton = page.getByRole('button', { name: 'Button to send the complaint' });
   }
-  
+
   /**
    * 打開客訴頁
    * @returns {Promise<void>}
