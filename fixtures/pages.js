@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { SearchPage } from '../pages/SearchPage.js';
 import { CheckoutPage } from '../pages/CheckoutPage.js';
 import { ComplaintPage } from '../pages/ComplaintPage.js';
+import { ScoreBoardPage } from '../pages/ScoreBoardPage.js';
 
 /**
  * 擴充 Playwright 的 test：把頁面物件注入成 fixture，spec 直接從參數拿
@@ -48,6 +49,10 @@ export const test = base.extend({
   complaintPage: async ({ page }, use) => {
     const complaintPage = new ComplaintPage(page);
     await use(complaintPage);
+  },
+  scoreBoardPage: async ({ page }, use) => {
+    const scoreBoardPage = new ScoreBoardPage(page);
+    await use(scoreBoardPage);
   },
   /**
    * 透過 API 註冊一個全新帳號，交給測試使用（不經過畫面）
