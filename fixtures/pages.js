@@ -9,6 +9,7 @@ import { SearchPage } from '../pages/SearchPage.js';
 import { CheckoutPage } from '../pages/CheckoutPage.js';
 import { ComplaintPage } from '../pages/ComplaintPage.js';
 import { ScoreBoardPage } from '../pages/ScoreBoardPage.js';
+import { AboutPage } from '../pages/AboutPage.js';
 
 /**
  * 擴充 Playwright 的 test：把頁面物件注入成 fixture，spec 直接從參數拿
@@ -53,6 +54,10 @@ export const test = base.extend({
   scoreBoardPage: async ({ page }, use) => {
     const scoreBoardPage = new ScoreBoardPage(page);
     await use(scoreBoardPage);
+  },
+  aboutPage: async ({ page }, use) => {
+    const aboutPage = new AboutPage(page);
+    await use(aboutPage);
   },
   /**
    * 透過 API 註冊一個全新帳號，交給測試使用（不經過畫面）
