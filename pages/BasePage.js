@@ -11,6 +11,9 @@ export class BasePage {
     this.welcomeCloseButton = this.page.getByRole('button', { name: 'Close Welcome Banner' });
     this.userProfileMenuItem = this.page.getByRole('menuitem', { name: 'Go to user profile' });
     this.basketButton = this.page.getByRole('button', { name: 'Show the shopping cart' });
+    this.accountMenuButton = this.page.getByRole('button', { name: 'Show/hide account menu' });
+    this.sidenavButton = this.page.getByRole('button', { name: 'Open Sidenav' });
+    this.sidenavLoginLink = this.page.getByRole('link', { name: 'Go to login page' });
   }
 
   /**
@@ -37,8 +40,15 @@ export class BasePage {
    * @returns {Promise<void>}
    */
   async openAccountMenu() {
-    const accountMenu = this.page.getByRole('button', { name: 'Show/hide account menu' });
-    await accountMenu.click();
+    await this.accountMenuButton.click();
+  }
+
+  /**
+   * 點開左上角的漢堡選單（側邊選單）
+   * @returns {Promise<void>}
+   */
+  async openSidenav() {
+    await this.sidenavButton.click();
   }
 
   /**
