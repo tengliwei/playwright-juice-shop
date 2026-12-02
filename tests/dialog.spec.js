@@ -13,4 +13,5 @@ test('搜尋框 XSS 會跳出原生 alert', async ({ page, searchPage }) => {
   expect(dialog.type()).toBe('alert');
   expect(dialog.message()).toBe('xss');
   await dialog.accept();
+  await expect(page.getByText('Search Results')).toBeVisible();
 });
