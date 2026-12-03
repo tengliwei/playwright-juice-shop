@@ -10,6 +10,8 @@ export class SearchPage extends BasePage {
     this.openSearchButton = page.getByRole('button', { name: 'Open search' });
     this.searchInput = page.locator('app-mat-search-bar').getByRole('textbox');
     this.closeNoticeButton = page.getByRole('button', { name: 'X', exact: true });
+    this.productCards = page.getByRole('article');
+    this.paginatorStatus = page.getByRole('status');
   }
 
   /**
