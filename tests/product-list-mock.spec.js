@@ -18,6 +18,18 @@ test('商品 API 回 500 時，首頁不會壞，也沒有商品卡', async ({ p
   await expect(searchPage.productCards).toHaveCount(0);
 });
 
+test('商品 API 斷網時，首頁沒有商品卡', async ({ page, searchPage }) => {
+  await page.route(/\/rest\/products\/search\?q=/, (route) => route.abort('internetdisconnected'));
+  const requestfailedEvent = page.waitForEvent('requestfailed', (request) =>
+    request.url().includes('/rest/products/search?q='),
+  );
+  await searchPage.registerOverlayHandlers();
+  await searchPage.goto();
+  const request = await requestfailedEvent;
+  expect(request.failure().errorText).toBe('net::ERR_INTERNET_DISCONNECTED');
+  await expect(searchPage.productCards).toHaveCount(0);
+});
+
 test('對照組：不攔截時，首頁有商品', async ({ searchPage }) => {
   await searchPage.registerOverlayHandlers();
   await searchPage.goto();
