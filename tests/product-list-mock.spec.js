@@ -30,6 +30,23 @@ test('商品 API 斷網時，首頁沒有商品卡', async ({ page, searchPage }
   await expect(searchPage.productCards).toHaveCount(0);
 });
 
+test('商品 API 延遲時，等待中沒有商品，回應後才出現', async ({ page, searchPage }) => {
+  const { promise: responseGate, resolve: releaseResponse } = Promise.withResolvers();
+  const { promise: requestHeld, resolve: markRequestHeld } = Promise.withResolvers();
+  await page.route(/\/rest\/products\/search\?q=/, async (route) => {
+    markRequestHeld();
+    await responseGate;
+    await route.continue();
+  });
+  await searchPage.registerOverlayHandlers();
+  await searchPage.goto();
+  await requestHeld;
+  await expect(searchPage.paginatorStatus).toHaveText('0 of 0');
+  await expect(searchPage.productCards).toHaveCount(0);
+  releaseResponse();
+  await expect(searchPage.productCards).not.toHaveCount(0);
+});
+
 test('對照組：不攔截時，首頁有商品', async ({ searchPage }) => {
   await searchPage.registerOverlayHandlers();
   await searchPage.goto();
