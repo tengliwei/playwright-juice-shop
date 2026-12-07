@@ -2,8 +2,12 @@ import { test, expect } from '../fixtures/pages.js';
 
 test('商品 API 回空清單時，首頁沒有商品卡', async ({ page, searchPage }) => {
   await page.route(/\/rest\/products\/search\?q=/, (route) => route.fulfill({ json: { status: 'success', data: [] } }));
+  const promise = page.waitForResponse((response) => response.url().includes('/rest/products/search?q='));
   await searchPage.registerOverlayHandlers();
   await searchPage.goto();
+  const response = await promise;
+  const body = await response.json();
+  expect(body.data).toHaveLength(0);
   await expect(searchPage.productCards).toHaveCount(0);
   await expect(searchPage.paginatorStatus).toHaveText('0 of 0');
 });
