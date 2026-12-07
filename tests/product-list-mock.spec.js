@@ -47,6 +47,21 @@ test('商品 API 延遲時，等待中沒有商品，回應後才出現', async 
   await expect(searchPage.productCards).not.toHaveCount(0);
 });
 
+test('商品 API 真回應被改掉一筆時，首頁顯示改過的商品，其他照舊', async ({ page, searchPage }) => {
+  await page.route(/\/rest\/products\/search\?q=/, async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.data[0].name = 'Mocked Apple Juice';
+    body.data[0].price = 999.99;
+    await route.fulfill({ response, json: body });
+  });
+  await searchPage.registerOverlayHandlers();
+  await searchPage.goto();
+  await expect(searchPage.productCard('Mocked Apple Juice')).toContainText('999.99¤');
+  await expect(searchPage.productCard('Apple Juice (1000ml)')).toHaveCount(0);
+  await expect(searchPage.paginatorStatus).not.toHaveText('0 of 0');
+});
+
 test('對照組：不攔截時，首頁有商品', async ({ searchPage }) => {
   await searchPage.registerOverlayHandlers();
   await searchPage.goto();
