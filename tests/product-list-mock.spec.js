@@ -62,6 +62,16 @@ test('商品 API 真回應被改掉一筆時，首頁顯示改過的商品，其
   await expect(searchPage.paginatorStatus).not.toHaveText('0 of 0');
 });
 
+test('商品 API 從 HAR 重播時，首頁顯示檔案裡的商品', async ({ page, searchPage }) => {
+  await page.routeFromHAR('test-data/products.har', {
+    url: /\/rest\/products\/search\?q=/,
+  });
+  await searchPage.registerOverlayHandlers();
+  await searchPage.goto();
+  await expect(searchPage.productCard('HAR Apple Juice')).toBeVisible();
+  await expect(searchPage.productCard('Apple Juice (1000ml)')).toHaveCount(0);
+});
+
 test('對照組：不攔截時，首頁有商品', async ({ searchPage }) => {
   await searchPage.registerOverlayHandlers();
   await searchPage.goto();
