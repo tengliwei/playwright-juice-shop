@@ -26,6 +26,7 @@ export default defineConfig({
         channel: process.env.CI ? undefined : 'chrome',
       },
       dependencies: ['setup'],
+      testIgnore: /\.api\.spec\.js$/,
     },
     {
       name: 'setup',
@@ -34,6 +35,10 @@ export default defineConfig({
         channel: process.env.CI ? undefined : 'chrome',
       },
       testMatch: /\.setup\.js$/,
+    },
+    {
+      name: 'api',
+      testMatch: /\.api\.spec\.js$/,
     },
   ],
 });
