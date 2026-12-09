@@ -44,3 +44,21 @@ test('修改地址的 city，其他欄位不變', async ({ authRequest }) => {
   const getBody = await getResponse.json();
   expect(getBody.data).toMatchObject({ ...address, city: 'Kaohsiung' });
 });
+
+test('刪除地址後，清單裡就沒有它', async ({ authRequest }) => {
+  const createResponse = await authRequest.post('/api/Addresss', { data: address });
+  await expect(createResponse).toBeOK();
+  const createBody = await createResponse.json();
+  const id = createBody.data.id;
+  const beforeResponse = await authRequest.get(`/api/Addresss`);
+  await expect(beforeResponse).toBeOK();
+  const beforeBody = await beforeResponse.json();
+  expect(beforeBody.data).toHaveLength(1);
+  const deleteResponse = await authRequest.delete(`/api/Addresss/${id}`);
+  await expect(deleteResponse).toBeOK();
+  expect(deleteResponse.status()).toBe(200);
+  const afterResponse = await authRequest.get(`/api/Addresss`);
+  await expect(afterResponse).toBeOK();
+  const afterBody = await afterResponse.json();
+  expect(afterBody.data).toHaveLength(0);
+});
