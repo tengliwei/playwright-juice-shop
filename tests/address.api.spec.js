@@ -1,4 +1,5 @@
 import { test, expect } from '../fixtures/api.js';
+import { addressResponseSchema } from '../schemas/address.js';
 
 const address = {
   fullName: 'Test User',
@@ -27,6 +28,7 @@ test('新增地址後，用 id 查得到同一筆', async ({ authRequest }) => {
   await expect(getResponse).toBeOK();
   expect(getResponse.status()).toBe(200);
   const getBody = await getResponse.json();
+  addressResponseSchema.parse(getBody);
   expect(getBody.data).toMatchObject(address);
 });
 
