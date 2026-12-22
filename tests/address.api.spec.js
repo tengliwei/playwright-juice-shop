@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/api.js';
-import { addressResponseSchema } from '../schemas/address.js';
+import { addressResponseSchema, addressListResponseSchema } from '../schemas/address.js';
 
 const address = {
   fullName: 'Test User',
@@ -56,6 +56,7 @@ test('刪除地址後，清單裡就沒有它', async ({ authRequest }) => {
   await expect(beforeResponse).toBeOK();
   const beforeBody = await beforeResponse.json();
   expect(beforeBody.data).toHaveLength(1);
+  expect(beforeBody).toMatchSchema(addressListResponseSchema);
   const deleteResponse = await authRequest.delete(`/api/Addresss/${id}`);
   await expect(deleteResponse).toBeOK();
   expect(deleteResponse.status()).toBe(200);

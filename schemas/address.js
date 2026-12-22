@@ -24,3 +24,11 @@ export const addressResponseSchema = z.strictObject({
   status: z.literal('success'),
   data: addressSchema,
 });
+
+/**
+ * 查地址清單 API 的整包回應：{ status: 'success', data: 地址陣列 }
+ */
+export const addressListResponseSchema = z.strictObject({
+  status: z.literal('success'),
+  data: z.array(addressSchema),
+});
