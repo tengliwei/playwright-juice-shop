@@ -1,4 +1,5 @@
-import { test as base, expect } from './pages.js';
+import { test as base, expect as baseExpect } from './pages.js';
+import { z } from 'zod';
 
 export const test = base.extend({
   /**
@@ -39,4 +40,18 @@ export const test = base.extend({
   },
 });
 
-export { expect };
+export const expect = baseExpect.extend({
+  /**
+   * 檢查收到的值是否符合 Zod schema，不符合時列出每個錯誤欄位
+   * @param {unknown} received expect() 括號裡放的值，例如 getBody
+   * @param {import('zod').ZodType} schema 要比對的 schema
+   */
+  toMatchSchema(received, schema) {
+    const result = schema.safeParse(received);
+    return {
+      pass: result.success,
+      message: () => (result.success ? '預期不符合 schema，但符合了' : z.prettifyError(result.error)),
+      name: 'toMatchSchema',
+    };
+  },
+});
